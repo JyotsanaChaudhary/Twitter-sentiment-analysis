@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Twitter Sentiment Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Twitter Sentiment Analysis</h1>
+
+        <p class="subtitle">
+            Analyze the sentiment of any tweet using Machine Learning.
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <textarea
+    name="tweet"
+    placeholder="Enter your tweet here..."
+    required>{{ tweet if tweet else "" }}</textarea>
+
+            <button type="submit">
+                Predict Sentiment
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+<div class="result">
+
+    <h2>Prediction Result</h2>
+
+    <p class="tweet-title">Your Tweet</p>
+
+    <div class="tweet-box">
+        {{ tweet }}
+    </div>
+
+    {% if prediction == "Positive" %}
+
+    <div class="positive">
+        😊 Positive
+    </div>
+
+    {% elif prediction == "Negative" %}
+
+    <div class="negative">
+        😠 Negative
+    </div>
+
+    {% elif prediction == "Neutral" %}
+
+    <div class="neutral">
+        😐 Neutral
+    </div>
+
+    {% else %}
+
+    <div class="irrelevant">
+        🤔 Irrelevant
+    </div>
+
+    {% endif %}
+
+    
+</div>
+
+
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
